@@ -33,9 +33,9 @@ public class ContainerE2ETests : IAsyncLifetime
             )
             .Build();
 
-        var exporterImage =
-            Environment.GetEnvironmentVariable("FHIR_SERVER_EXPORTER_E2E_TEST_IMAGE")
-            ?? "ghcr.io/chgl/fhir-server-exporter:latest";
+        var exporterImage = Environment.GetEnvironmentVariable(
+            "FHIR_SERVER_EXPORTER_E2E_TEST_IMAGE"
+        ) ?? "ghcr.io/chgl/fhir-server-exporter:latest";
 
         fhirServerExporterContainer = new ContainerBuilder(exporterImage)
             .WithName("fhir-server-exporter")

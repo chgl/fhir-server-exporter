@@ -77,8 +77,7 @@ public class LakehouseContainerTests : IAsyncLifetime
         var assemblyDir = new DirectoryInfo(
             Path.GetDirectoryName(typeof(LakehouseContainerTests).Assembly.Location)!
         );
-        var repoRoot =
-            assemblyDir.Parent?.Parent?.Parent?.Parent?.Parent
+        var repoRoot = assemblyDir.Parent?.Parent?.Parent?.Parent?.Parent
             ?? throw new InvalidOperationException(
                 "Could not determine the repository root from the assembly location."
             );
@@ -121,9 +120,9 @@ public class LakehouseContainerTests : IAsyncLifetime
             )
             .Build();
 
-        var exporterImage =
-            Environment.GetEnvironmentVariable("FHIR_SERVER_EXPORTER_E2E_TEST_IMAGE")
-            ?? "ghcr.io/chgl/fhir-server-exporter:latest";
+        var exporterImage = Environment.GetEnvironmentVariable(
+            "FHIR_SERVER_EXPORTER_E2E_TEST_IMAGE"
+        ) ?? "ghcr.io/chgl/fhir-server-exporter:latest";
 
         fhirServerExporterContainer = new ContainerBuilder(exporterImage)
             .WithName($"fhir-server-exporter-lakehouse-{Guid.NewGuid()}")
