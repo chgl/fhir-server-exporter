@@ -74,44 +74,6 @@ Besides querying a FHIR server's REST interface to retrieve resource counts, the
 The tables should follow the conventions specified by Pathling: <https://pathling.csiro.au/docs/libraries/io#delta-lake>, i.e. the tables are named according to their FHIR resource
 type: [resource type].parquet, e.g. Patient.parquet, Condition.parquet.
 
-### Custom Queries
-
-> [!IMPORTANT]
-> This feature was removed in v3. Please create an issue if you were using it.
-
-You can also specify a list of custom queries to run against the FHIR server.
-Create a file called `queries.yaml` and place it in the application's main directory:
-
-<!-- x-release-please-start-version -->
-
-```sh
-docker run --rm -it \
-   -e FhirServerUrl="https://hapi.fhir.org/baseR4" \
-   -e FhirServerName="HAPI FHIR Demo Server" \
-   -p 9797:9797 \
-   -v $PWD/src/FhirServerExporter/queries.yaml:/opt/fhir-server-exporter/queries.yaml:ro \
-   ghcr.io/chgl/fhir-server-exporter:v3.0.20
-```
-
-<!-- x-release-please-end-version -->
-
-Here's an example `queries.yaml` file. It exports three gauge metrics as `fhir_male_patient_count`,
-`fhir_female_patient_count`, and `fhir_older_female_patient_count`.
-
-```yaml
-queries:
-  - name: fhir_male_patient_count
-    query: Patient?gender=male
-    description: Male patients
-  - name: fhir_female_patient_count
-    query: Patient?gender=female
-  - name: fhir_older_female_patient_count
-    query: Patient?gender=female&birthdate=le1900
-    description: Female patients born on or before 1900
-```
-
-Note that `&_summary=count` is automatically appended to the query.
-
 ## Install on Kubernetes
 
 To deploy the exporter on Kubernetes, a Helm chart is available at <https://github.com/chgl/charts/tree/master/charts/fhir-server-exporter>.

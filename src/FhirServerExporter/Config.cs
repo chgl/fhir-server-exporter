@@ -14,8 +14,6 @@ public record AppConfig
 
     public string IncludedResources { get; set; } = string.Empty;
 
-    public ICollection<CustomMetric> Queries { get; set; } = [];
-
     public AuthConfig Auth { get; set; } = new AuthConfig();
 
     public TimeSpan FhirServerTimeout { get; set; } = TimeSpan.FromMinutes(2);
@@ -48,15 +46,6 @@ public record BasicAuthConfig
     public string? Username { get; init; }
 
     public string? Password { get; init; }
-}
-
-public record CustomMetric
-{
-    public string? Name { get; init; }
-
-    public string? Query { get; init; }
-
-    public string? Description { get; init; }
 }
 
 public record LakehouseConfig

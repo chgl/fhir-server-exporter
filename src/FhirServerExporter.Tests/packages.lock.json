@@ -487,16 +487,6 @@
           "Microsoft.TestPlatform.ObjectModel": "18.12.0"
         }
       },
-      "NetEscapades.Configuration.Yaml": {
-        "type": "Transitive",
-        "resolved": "3.1.0",
-        "contentHash": "D5Pxt4hXABna5OwYQmAQukspW7LEoYgvfAqyw85gUF/gnH9pWHsZCLMXy2ewWoQ0PELZ1lOGFLDbDVeoCvtBgA==",
-        "dependencies": {
-          "Microsoft.Extensions.Configuration": "2.0.0",
-          "Microsoft.Extensions.Configuration.FileExtensions": "2.0.0",
-          "YamlDotNet": "13.0.1"
-        }
-      },
       "Newtonsoft.Json": {
         "type": "Transitive",
         "resolved": "13.0.4",
@@ -592,11 +582,6 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "YamlDotNet": {
-        "type": "Transitive",
-        "resolved": "13.0.1",
-        "contentHash": "E1e/xFXB+Cbn7pLVlr+8E3nemEitIReVgmAMMMveADvZvXGuSGHP+1Cg6oA+SUfwXHfaXLQn4STCaPKtdIJkWA=="
-      },
       "fhirserverexporter": {
         "type": "Project",
         "dependencies": {
@@ -604,7 +589,6 @@
           "Duende.AccessTokenManagement": "[4.3.0, )",
           "Hl7.Fhir.R4": "[6.9.0, )",
           "Microsoft.Extensions.Hosting": "[11.0.0, )",
-          "NetEscapades.Configuration.Yaml": "[3.1.0, )",
           "prometheus-net": "[8.2.1, )"
         }
       }

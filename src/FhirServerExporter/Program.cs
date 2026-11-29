@@ -4,9 +4,6 @@ using Hl7.Fhir.Rest;
 
 static IHostBuilder CreateHostBuilder(string[] args) =>
     Host.CreateDefaultBuilder(args)
-        .ConfigureAppConfiguration(
-            (config) => config.AddYamlFile("queries.yaml", optional: true, reloadOnChange: true)
-        )
         .ConfigureServices(
             (ctx, services) =>
             {
