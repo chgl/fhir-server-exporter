@@ -3,7 +3,7 @@ using Hl7.Fhir.Model;
 
 namespace FhirServerExporter;
 
-public class LakehouseCounter : IDisposable, IFhirResourceCounter
+public sealed class LakehouseCounter : IDisposable, IFhirResourceCounter
 {
     private readonly DuckDBConnection connection;
     private readonly LakehouseConfig config;
@@ -68,14 +68,5 @@ public class LakehouseCounter : IDisposable, IFhirResourceCounter
         return null;
     }
 
-    public void Dispose()
-    {
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected virtual void Dispose(bool disposing)
-    {
-        connection?.Close();
-    }
+    public void Dispose() => connection.Dispose();
 }

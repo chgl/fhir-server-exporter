@@ -8,9 +8,6 @@ public class FhirServerResourceCounter(
     IAuthHeaderProvider authHeaderProvider
 ) : IFhirResourceCounter
 {
-    private readonly FhirClient fhirClient = fhirClient;
-    private readonly IAuthHeaderProvider authHeaderProvider = authHeaderProvider;
-
     public async Task<long?> GetResourceCountAsync(
         ResourceType resourceType,
         CancellationToken cancellationToken = default
@@ -25,6 +22,7 @@ public class FhirServerResourceCounter(
             summary: SummaryType.Count,
             ct: cancellationToken
         );
+
         return response?.Total;
     }
 }

@@ -4,9 +4,6 @@ using Hl7.Fhir.Rest;
 
 static IHostBuilder CreateHostBuilder(string[] args) =>
     Host.CreateDefaultBuilder(args)
-        .ConfigureAppConfiguration(
-            (config) => config.AddYamlFile("queries.yaml", optional: true, reloadOnChange: true)
-        )
         .ConfigureServices(
             (ctx, services) =>
             {
@@ -19,7 +16,7 @@ static IHostBuilder CreateHostBuilder(string[] args) =>
                 services.AddSingleton<IAuthHeaderProvider, AuthHeaderProvider>();
                 services.AddSingleton<IFhirResourceCounter>(sp =>
                 {
-                    if (!string.IsNullOrEmpty(appConfig.FhirServerUrl?.ToString()))
+                    if (appConfig.FhirServerUrl is not null)
                     {
                         var authHeaderProvider = sp.GetRequiredService<IAuthHeaderProvider>();
 
@@ -51,31 +48,28 @@ static IHostBuilder CreateHostBuilder(string[] args) =>
 
                 services
                     .AddClientCredentialsTokenManagement()
-                    .AddClient(
-                        AuthHeaderProvider.HttpClientName,
-                        client =>
+                    .AddClient(AuthHeaderProvider.HttpClientName, client =>
+                    {
+                        var authConfig = appConfig.Auth;
+
+                        if (
+                            authConfig.OAuth.TokenUrl is null
+                            || authConfig.OAuth.ClientId is null
+                            || authConfig.OAuth.ClientSecret is null
+                        )
                         {
-                            var authConfig = appConfig.Auth;
-
-                            if (
-                                authConfig.OAuth.TokenUrl is null
-                                || authConfig.OAuth.ClientId is null
-                                || authConfig.OAuth.ClientSecret is null
-                            )
-                            {
-                                return;
-                            }
-
-                            client.TokenEndpoint = authConfig.OAuth.TokenUrl;
-                            client.ClientId = ClientId.Parse(authConfig.OAuth.ClientId);
-                            client.ClientSecret = ClientSecret.Parse(authConfig.OAuth.ClientSecret);
-
-                            if (authConfig.OAuth.Scope is not null)
-                            {
-                                client.Scope = Scope.Parse(authConfig.OAuth.Scope);
-                            }
+                            return;
                         }
-                    );
+
+                        client.TokenEndpoint = authConfig.OAuth.TokenUrl;
+                        client.ClientId = ClientId.Parse(authConfig.OAuth.ClientId);
+                        client.ClientSecret = ClientSecret.Parse(authConfig.OAuth.ClientSecret);
+
+                        if (authConfig.OAuth.Scope is not null)
+                        {
+                            client.Scope = Scope.Parse(authConfig.OAuth.Scope);
+                        }
+                    });
             }
         )
         .ConfigureLogging(builder =>

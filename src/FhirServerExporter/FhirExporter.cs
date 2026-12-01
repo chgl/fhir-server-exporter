@@ -1,6 +1,4 @@
-using System.Web;
 using Hl7.Fhir.Model;
-using Hl7.Fhir.Rest;
 using Microsoft.Extensions.Options;
 using Prometheus;
 
@@ -29,8 +27,7 @@ public class FhirExporter : BackgroundService
     private readonly ILogger<FhirExporter> log;
     private readonly AppConfig config;
     private readonly IFhirResourceCounter resourceCounter;
-    private readonly IEnumerable<ResourceType> resourceTypes;
-    private readonly string fhirServerName;
+    private readonly IReadOnlyList<ResourceType> resourceTypes;
 
     public FhirExporter(
         ILogger<FhirExporter> logger,
@@ -40,32 +37,66 @@ public class FhirExporter : BackgroundService
     {
         log = logger;
         this.config = config.Value;
-
         this.resourceCounter = resourceCounter;
 
-        var includedResources = ModelInfo.SupportedResources;
-
-        if (!string.IsNullOrEmpty(this.config.IncludedResources))
+        if (!string.IsNullOrWhiteSpace(this.config.IncludedResources))
         {
             log.LogInformation(
                 "Including only the following resources for counting: {IncludedResources}",
                 this.config.IncludedResources
             );
-            includedResources = [.. this.config.IncludedResources.Split(',')];
         }
 
-        var excludedResources = this.config.ExcludedResources.Split(',');
+        if (!string.IsNullOrWhiteSpace(this.config.ExcludedResources))
+        {
+            log.LogInformation(
+                "Excluding the following resources from counting: {ExcludedResources}",
+                this.config.ExcludedResources
+            );
+        }
 
-        log.LogInformation(
-            "Excluding the following resources from counting: {ExcludedResources}",
+        resourceTypes = GetResourceTypesToCount(
+            this.config.IncludedResources,
             this.config.ExcludedResources
         );
+    }
 
-        resourceTypes = includedResources
-            .Except(excludedResources, StringComparer.InvariantCultureIgnoreCase)
-            .Select(r => Enum.Parse<ResourceType>(r));
+    /// <summary>
+    /// Determines the resource types to count from comma-separated lists of included and
+    /// excluded resource type names. If no resources are explicitly included, all resource types
+    /// supported by the FHIR model are counted.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">An included resource name is not a valid resource type.</exception>
+    public static IReadOnlyList<ResourceType> GetResourceTypesToCount(
+        string? includedResources,
+        string? excludedResources
+    )
+    {
+        var included = SplitResourceList(includedResources);
+        if (included.Length == 0)
+        {
+            included = [.. ModelInfo.SupportedResources];
+        }
 
-        fhirServerName = this.config.FhirServerName;
+        var excluded = SplitResourceList(excludedResources);
+
+        return
+        [
+            .. included
+                .Except(excluded, StringComparer.OrdinalIgnoreCase)
+                .Select(ParseResourceType)
+                .Distinct(),
+        ];
+
+        static ResourceType ParseResourceType(string name)
+        {
+            if (Enum.TryParse<ResourceType>(name, ignoreCase: true, out var resourceType))
+            {
+                return resourceType;
+            }
+
+            throw new InvalidOperationException($"'{name}' is not a valid FHIR resource type.");
+        }
     }
 
     protected override async System.Threading.Tasks.Task ExecuteAsync(
@@ -82,11 +113,11 @@ public class FhirExporter : BackgroundService
 
         while (!stoppingToken.IsCancellationRequested)
         {
-            using (FetchResourceCountDuration.WithLabels(fhirServerName).NewTimer())
+            using (FetchResourceCountDuration.WithLabels(config.FhirServerName).NewTimer())
             {
                 foreach (var resourceType in resourceTypes)
                 {
-                    await UpdateResourceCountAsync(resourceType);
+                    await UpdateResourceCountAsync(resourceType, stoppingToken);
                 }
             }
 
@@ -96,37 +127,43 @@ public class FhirExporter : BackgroundService
         await server.StopAsync();
     }
 
-    private async System.Threading.Tasks.Task UpdateResourceCountAsync(ResourceType resourceType)
+    private static string[] SplitResourceList(string? resources) =>
+        resources?.Split(
+            ',',
+            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries
+        ) ?? [];
+
+    private async System.Threading.Tasks.Task UpdateResourceCountAsync(
+        ResourceType resourceType,
+        CancellationToken cancellationToken
+    )
     {
-        log.LogDebug("Fetching resource count for {ResourceType}", resourceType);
+        var typeName = resourceType.ToString();
+
+        log.LogDebug("Fetching resource count for {ResourceType}", typeName);
         try
         {
-            var total = await FetchResourceCountForTypeAsync(resourceType);
-            log.LogDebug(
-                "Updating resource count for {ResourceType} to {Count}",
+            var total = await resourceCounter.GetResourceCountAsync(
                 resourceType,
-                total
+                cancellationToken
             );
+
+            log.LogDebug("Updating resource count for {ResourceType} to {Count}", typeName, total);
 
             if (total.HasValue)
             {
-                ResourceCount.WithLabels(resourceType.ToString(), fhirServerName).Set(total.Value);
+                ResourceCount.WithLabels(typeName, config.FhirServerName).Set(total.Value);
             }
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             // Propagate cancellation so the background service can stop cleanly.
             throw;
         }
         catch (Exception exc)
         {
-            log.LogError(exc, "Failed to fetch resource count for {ResourceType}", resourceType);
-            FetchResourceCountErrors.WithLabels(resourceType.ToString(), fhirServerName).Inc();
+            log.LogError(exc, "Failed to fetch resource count for {ResourceType}", typeName);
+            FetchResourceCountErrors.WithLabels(typeName, config.FhirServerName).Inc();
         }
-    }
-
-    private async Task<long?> FetchResourceCountForTypeAsync(ResourceType resourceType)
-    {
-        return await resourceCounter.GetResourceCountAsync(resourceType);
     }
 }
