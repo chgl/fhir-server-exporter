@@ -19,7 +19,7 @@ docker run --rm -it \
     -e FhirServerUrl="https://hapi.fhir.org/baseR4" \
     -e FetchIntervalSeconds=60 \
     -e FhirServerName="HAPI FHIR Demo Server" \
-    ghcr.io/chgl/fhir-server-exporter:v3.0.21
+    ghcr.io/chgl/fhir-server-exporter:v3.0.22
 ```
 
 <!-- x-release-please-end-version -->
@@ -39,8 +39,8 @@ The container image is pushed to these registries:
 
 <!-- x-release-please-start-version -->
 
-- docker.io/chgl/fhir-server-exporter:v3.0.21
-- ghcr.io/chgl/fhir-server-exporter:v3.0.21
+- docker.io/chgl/fhir-server-exporter:v3.0.22
+- ghcr.io/chgl/fhir-server-exporter:v3.0.22
 
 <!-- x-release-please-end-version -->
 
@@ -141,7 +141,7 @@ All released container images are signed using [cosign](https://github.com/sigst
 <!-- x-release-please-start-version -->
 
 ```sh
-IMAGE=ghcr.io/chgl/fhir-server-exporter:v3.0.21
+IMAGE=ghcr.io/chgl/fhir-server-exporter:v3.0.22
 DIGEST=$(crane digest "${IMAGE}")
 IMAGE_DIGEST_PINNED="ghcr.io/chgl/fhir-server-exporter@${DIGEST}"
 IMAGE_TAG="${IMAGE#*:}"
