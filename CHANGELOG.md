@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.22](https://github.com/chgl/fhir-server-exporter/compare/v3.0.21...v3.0.22) (2026-12-04)
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency xunit.runner.visualstudio to 4.0.2 ([#855](https://github.com/chgl/fhir-server-exporter/issues/855)) ([ab95bcc](https://github.com/chgl/fhir-server-exporter/commit/ab95bcc17c9d503b786810216c09c9456ababb58))
+
 ## [3.0.21](https://github.com/chgl/fhir-server-exporter/compare/v3.0.20...v3.0.21) (2026-12-03)
 
 
