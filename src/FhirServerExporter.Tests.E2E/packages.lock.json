@@ -34,9 +34,9 @@
       },
       "Meziantou.Analyzer": {
         "type": "Direct",
-        "requested": "[3.0.346, )",
-        "resolved": "3.0.346",
-        "contentHash": "v2BdV5Q+uzjsBdtq6OP//4XvZvy4Wts7x1t4lPRbLUf/s9PKfm/ixjlWBSbu0oDA/cTJKNsDgNiKhYcpxTXzpg=="
+        "requested": "[3.0.347, )",
+        "resolved": "3.0.347",
+        "contentHash": "AsMtJwuTEUTnXUL4hj/478pmMy5nCSKyCVMQOJAOibRPpicYG8hfwJT/n6+mc51iUWQjtULgQpIEDCyiD244ag=="
       },
       "Microsoft.NET.Test.Sdk": {
         "type": "Direct",
