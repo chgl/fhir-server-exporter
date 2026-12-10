@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.0.22](https://github.com/chgl/fhir-server-exporter/compare/v3.0.21...v3.0.22) (2026-12-10)
+
+
+### Miscellaneous Chores
+
+* **deps:** update chgl/.github action to v1.11.73 ([#858](https://github.com/chgl/fhir-server-exporter/issues/858)) ([e69e0dc](https://github.com/chgl/fhir-server-exporter/commit/e69e0dc8ef7d262d8f5671334461d1e1b4a7fcb1))
+* **deps:** update dependency hl7.fhir.r4 to 6.10.0 ([#860](https://github.com/chgl/fhir-server-exporter/issues/860)) ([ea77001](https://github.com/chgl/fhir-server-exporter/commit/ea770016be6ae91597eb3f0993180449700b63ed))
+* **deps:** update dependency xunit.runner.visualstudio to 4.0.2 ([#855](https://github.com/chgl/fhir-server-exporter/issues/855)) ([ab95bcc](https://github.com/chgl/fhir-server-exporter/commit/ab95bcc17c9d503b786810216c09c9456ababb58))
+* **deps:** update docker.io/chrislusf/seaweedfs docker tag to v4.57 ([#859](https://github.com/chgl/fhir-server-exporter/issues/859)) ([286f544](https://github.com/chgl/fhir-server-exporter/commit/286f544fbdcfdf8a64900be6ced7019406682132))
+* **deps:** update docker.io/curlimages/curl docker tag to v8.24.0 ([#863](https://github.com/chgl/fhir-server-exporter/issues/863)) ([b59e81b](https://github.com/chgl/fhir-server-exporter/commit/b59e81b14ba02e384499f14ad0917b1f9e00ee38))
+* **deps:** update github/codeql-action action to v4.39.6 ([#862](https://github.com/chgl/fhir-server-exporter/issues/862)) ([f8ad0d9](https://github.com/chgl/fhir-server-exporter/commit/f8ad0d991d3ab55faf5a267d2c63e46d34fe03b6))
+* **deps:** update googleapis/release-please-action digest to 21a2b05 ([#861](https://github.com/chgl/fhir-server-exporter/issues/861)) ([b93fdbe](https://github.com/chgl/fhir-server-exporter/commit/b93fdbec6f0b25e1292a8b0aaa46538d7d5ad3ea))
+* **deps:** update googleapis/release-please-action digest to 668c1de ([#864](https://github.com/chgl/fhir-server-exporter/issues/864)) ([895ff38](https://github.com/chgl/fhir-server-exporter/commit/895ff38e91b7fb724ee19ce57edd04219e772f38))
+* **deps:** update quay.io/keycloak/keycloak:26.8.2 docker digest to b12c63c ([#857](https://github.com/chgl/fhir-server-exporter/issues/857)) ([5488dc2](https://github.com/chgl/fhir-server-exporter/commit/5488dc241555e35129509eab8290f69a0c298ab0))
+
 ## [3.0.21](https://github.com/chgl/fhir-server-exporter/compare/v3.0.20...v3.0.21) (2026-12-03)
 
 
