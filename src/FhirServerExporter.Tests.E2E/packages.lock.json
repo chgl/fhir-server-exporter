@@ -34,9 +34,9 @@
       },
       "Meziantou.Analyzer": {
         "type": "Direct",
-        "requested": "[3.0.347, )",
-        "resolved": "3.0.347",
-        "contentHash": "AsMtJwuTEUTnXUL4hj/478pmMy5nCSKyCVMQOJAOibRPpicYG8hfwJT/n6+mc51iUWQjtULgQpIEDCyiD244ag=="
+        "requested": "[3.0.363, )",
+        "resolved": "3.0.363",
+        "contentHash": "w7zFwgmsRGO9PIBgwt3w/PxH4xJR9L8GwdfJ14gvaFeKPqbkYXzf1P3sMUYZnfsxklnBcDtE1C09cIJHiyHu2A=="
       },
       "Microsoft.NET.Test.Sdk": {
         "type": "Direct",
@@ -50,9 +50,9 @@
       },
       "Roslynator.Analyzers": {
         "type": "Direct",
-        "requested": "[5.0.1, )",
-        "resolved": "5.0.1",
-        "contentHash": "sCZ0Di4B937wKa9pwKbdsE6Njr8A/FdCLw28+yDKyMaDZ/f8JWxcFn6NOCukzKhCG/eA6M2DbXlKkrPi0g0lIA=="
+        "requested": "[5.1.0, )",
+        "resolved": "5.1.0",
+        "contentHash": "hNU0wdJkQpr3VUAYwOboaIReWSLKmKH6kybXggES3dLZ9J9vtfVsZvCRyl7QMaKgsOMgjPwVc9BiUCth+tmefQ=="
       },
       "StyleCop.Analyzers": {
         "type": "Direct",
