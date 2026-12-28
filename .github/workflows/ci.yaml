@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    uses: chgl/.github/.github/workflows/standard-build.yaml@bbbfc2dc63f233ed876dd217b0a6c726fa367ccf # v1.11.75
+    uses: chgl/.github/.github/workflows/standard-build.yaml@8fde64c1d260a0b030c2392def321fc3caf2aa92 # v1.11.80
     permissions:
       contents: write
       id-token: write
@@ -37,7 +37,7 @@ jobs:
       github-token: ${{ secrets.GITHUB_TOKEN }}
 
   lint:
-    uses: chgl/.github/.github/workflows/standard-lint.yaml@bbbfc2dc63f233ed876dd217b0a6c726fa367ccf # v1.11.75
+    uses: chgl/.github/.github/workflows/standard-lint.yaml@8fde64c1d260a0b030c2392def321fc3caf2aa92 # v1.11.80
     permissions:
       contents: read
       pull-requests: write
